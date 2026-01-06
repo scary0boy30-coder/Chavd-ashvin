@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 15th Birthday Princess</title>
+    <style>
+        :root {
+            --bg: #fff5f7;
+            --accent: #ff85a2;
+            --text: #4a4a4a;
+            --code-bg: #2d2d2d;
+        }
+
+        body {
+            background-color: var(--bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 133, 162, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .code-window {
+            background: var(--code-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .line {
+            display: block;
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s ease;
+        }
+
+        .line.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pink { color: #ff79c6; }
+        .yellow { color: #f1fa8c; }
+        .cyan { color: #8be9fd; }
+        .green { color: #50fa7b; }
+        .white { color: #f8f8f2; }
+
+        .btn-reveal {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+
+        .btn-reveal:hover {
+            transform: scale(1.05);
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="container">
+    <div class="header">
+        <h1>Happy 15th Birthday! 🎂</h1>
+        <p>Initializing <i>Princess_Protocol.exe</i>...</p>
+    </div>
+
+    <div class="code-window" id="story-container">
+        </div>
+
+    <div style="text-align: center;">
+        <button class="btn-reveal" onclick="revealNextLine()" id="action-btn">Read My Message ❤️</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<script>
+    const story = [
+        { text: "// 15 years ago, a miracle happened...", type: "pink" },
+        { text: "Before 15 years later, a little princess was born 👶✨", type: "white" },
+        { text: "With a tiny cry and a heart full of magic 🌸💝.", type: "white" },
+        { text: "On 07/01/2010, Dhara & Sagar were gifted YOU 🎀👑.", type: "cyan" },
+        { text: "The girl who blessed everyone with her smile 😄💛.", type: "white" },
+        { text: "Your laughter turned ordinary days into memories ✨😋.", type: "white" },
+        { text: "Your little hands held our biggest dreams 🌸💫.", type: "yellow" },
+        { text: "Each year you grew stronger and more beautiful 🌷💪.", type: "white" },
+        { text: "Your anger made you so aggressive yet cute 😡🥰.", type: "green" },
+        { text: "Every time I see you, no one can replace you 💝👑.", type: "pink" },
+        { text: "Your sweetness calms me just like your cheeks 🥹💖.", type: "white" },
+        { text: "God started writing my story with you ✨✍️💖.", type: "cyan" },
+        { text: "May your smile always shine brighter than candles 🕯️🌟.", type: "white" },
+        { text: "You are my world, my love, my everything 🌸💖🌈.", type: "yellow" },
+        { text: "HAPPY BIRTHDAY, MY LITTLE PRINCESS! 🎂🎉", type: "pink" }
+    ];
+
+    let currentLine = 0;
+    const container = document.getElementById('story-container');
+    const btn = document.getElementById('action-btn');
+
+    function revealNextLine() {
+        if (currentLine < story.length) {
+            const lineData = story[currentLine];
+            const div = document.createElement('div');
+            div.className = `line ${lineData.type}`;
+            div.innerHTML = `<span>> </span>${lineData.text}`;
+            container.appendChild(div);
+            
+            // Trigger animation
+            setTimeout(() => div.classList.add('visible'), 50);
+            
+            currentLine++;
+            
+            if (currentLine === story.length) {
+                btn.innerHTML = "Celebrate! 🎈";
+                btn.onclick = celebrate;
+            }
+        }
+    }
+
+    function celebrate() {
+        confetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#ff85a2', '#ff79c6', '#ffffff']
+        });
+    }
+</script>
+
+</body>
+</html>
